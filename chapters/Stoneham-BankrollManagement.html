@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Bankroll Management and Gambler’s Ruin</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="Stoneham-BankrollManagement_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Stoneham-BankrollManagement_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Stoneham-BankrollManagement_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Stoneham-BankrollManagement_files/libs/quarto-html/popper.min.js"></script>
+<script src="Stoneham-BankrollManagement_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Stoneham-BankrollManagement_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Stoneham-BankrollManagement_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Stoneham-BankrollManagement_files/libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Stoneham-BankrollManagement_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Stoneham-BankrollManagement_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Stoneham-BankrollManagement_files/libs/bootstrap/bootstrap-138a6193a3bd40baf1e627da441a4734.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="Stoneham-BankrollManagement.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Bankroll Management and Gambler’s Ruin</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="suggested-ai-collaboration-log" class="level2">
+<h2 class="anchored" data-anchor-id="suggested-ai-collaboration-log">Suggested AI Collaboration Log</h2>
+<p>Keep a brief record of how you used AI. This does not need to be long, but it should be honest and specific.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>How AI Was Used</th>
+<th>What Was Revised or Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Motivating example</td>
+<td>Asked AI to generate and refine a concrete poker scenario illustrating risk of ruin</td>
+<td>Adjusted numbers and wording to better match course concepts and ensure clarity</td>
+</tr>
+<tr class="even">
+<td>Mathematical framework</td>
+<td>Used AI to help structure definitions and organize the random walk and ruin probability setup</td>
+<td>Verified all notation, ensured definitions appeared before use, and checked consistency with class material</td>
+</tr>
+<tr class="odd">
+<td>Theorem and derivation</td>
+<td>Asked AI to outline the gambler’s ruin formula and solution approach</td>
+<td>Worked through the derivation ourselves and confirmed correctness of formulas</td>
+</tr>
+<tr class="even">
+<td>Exposition and clarity</td>
+<td>Used AI to improve flow and readability of explanations</td>
+<td>Rewrote sections to match our writing style and simplified overly complex phrasing</td>
+</tr>
+<tr class="odd">
+<td>Homework problems</td>
+<td>Asked AI to suggest a range of problems (conceptual, computational, proof-based)</td>
+<td>Selected, modified, and checked that each problem aligns with chapter content and is solvable</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="motivating-example" class="level1">
+<h1>Motivating Example</h1>
+<p>Consider a poker player who regularly plays in a <code>$1/$2</code> cash game with a bankroll of <code>$1000</code>. To structure their play, they think of each session as a single bet: at the end of a session, they either win <code>$100</code> or lose <code>$100</code>. Based on past experience, the player estimates that they win a session with probability <span class="math inline">\(0.55\)</span> and lose with probability <span class="math inline">\(0.45\)</span>.</p>
+<p>From a purely average perspective, this seems favorable. The expected profit per session is</p>
+<p><span class="math display">\[
+E[X] = (0.55)(100) + (0.45)(-100) = 10,
+\]</span></p>
+<p>so the player earns an average of $10 per session. This suggests that, over time, their bankroll should grow.</p>
+<p>However, this reasoning ignores the role of randomness. Even though the player is more likely to win than lose, they still lose 45% of the time. Over many sessions, sequences of consecutive losses are unavoidable. For instance, losing ten sessions in a row would completely eliminate the player’s <code>$1000</code> bankroll.</p>
+<p>This creates a tension between two facts:</p>
+<ul>
+<li>The player has a <strong>positive expected return</strong>, suggesting long-term profit<br>
+</li>
+<li>The player faces <strong>large fluctuations</strong>, which may lead to ruin</li>
+</ul>
+<p>Intuition alone might suggest that a winning player will almost surely succeed in the long run. But this intuition is misleading when variability is large relative to the bankroll.</p>
+<p>This leads to the central question of the chapter:</p>
+<blockquote class="blockquote">
+<p><strong>What is the probability that a player with a positive edge eventually goes broke?</strong></p>
+</blockquote>
+<p>Answering this question requires a mathematical framework that accounts for both expected value and randomness. Developing that framework is the goal of this chapter.</p>
+<hr>
+</section>
+<section id="mathematical-framework-and-poker-theory" class="level1">
+<h1>Mathematical Framework and Poker Theory</h1>
+<section id="definitions-and-setup" class="level2">
+<h2 class="anchored" data-anchor-id="definitions-and-setup">Definitions and Setup</h2>
+<p>We model the player’s bankroll as a discrete-time stochastic process.</p>
+<section id="definition-1" class="level3">
+<h3 class="anchored" data-anchor-id="definition-1">Definition 1</h3>
+<p><strong>Definition.</strong> A <em>random walk</em> is a sequence <span class="math inline">\(\{B_n\}_{n \geq 0}\)</span> defined by</p>
+<p><span class="math display">\[
+B_n = B_0 + \sum_{i=1}^n X_i,
+\]</span></p>
+<p>where <span class="math inline">\(B_0\)</span> is the initial value and the <span class="math inline">\(X_i\)</span> are independent random variables representing increments.</p>
+<hr>
+</section>
+<section id="definition-2" class="level3">
+<h3 class="anchored" data-anchor-id="definition-2">Definition 2</h3>
+<p><strong>Definition.</strong> In the <em>simple random walk model</em>, each increment satisfies</p>
+<p><span class="math display">\[
+X_i =
+\begin{cases}
++1 &amp; \text{with probability } p, \\
+-1 &amp; \text{with probability } q = 1 - p.
+\end{cases}
+\]</span></p>
+<hr>
+</section>
+<section id="definition-3" class="level3">
+<h3 class="anchored" data-anchor-id="definition-3">Definition 3</h3>
+<p><strong>Definition.</strong> The <em>ruin time</em> is the stopping time</p>
+<p><span class="math display">\[
+\tau = \min \{ n \geq 0 : B_n = 0 \},
+\]</span></p>
+<p>and the <em>probability of ruin</em> is</p>
+<p><span class="math display">\[
+P_i = \mathbb{P}(\tau &lt; \infty \mid B_0 = i).
+\]</span></p>
+<hr>
+</section>
+</section>
+<section id="main-mathematical-development" class="level2">
+<h2 class="anchored" data-anchor-id="main-mathematical-development">Main Mathematical Development</h2>
+<section id="subsection-a-finite-bankroll-model" class="level3">
+<h3 class="anchored" data-anchor-id="subsection-a-finite-bankroll-model">Subsection A: Finite Bankroll Model</h3>
+<p>To make the problem tractable, we introduce an upper boundary <span class="math inline">\(N\)</span>, representing a target bankroll. The process stops when the bankroll reaches either <code>$0</code> or <span class="math inline">\(N\)</span>.</p>
+<p>Let <span class="math inline">\(P_i\)</span> denote the probability of ruin starting from <span class="math inline">\(i\)</span>. Then:</p>
+<ul>
+<li><span class="math inline">\(P_0 = 1\)</span> (ruin is certain if starting at 0)<br>
+</li>
+<li><span class="math inline">\(P_N = 0\)</span> (ruin is impossible if the target is reached)</li>
+</ul>
+<p>For <span class="math inline">\(1 \leq i \leq N-1\)</span>, conditioning on the first step gives:</p>
+<p><span class="math display">\[
+P_i = p P_{i+1} + q P_{i-1}.
+\]</span></p>
+<p>This is a second-order difference equation governing ruin probabilities.</p>
+<hr>
+</section>
+<section id="subsection-b-solution-to-the-difference-equation" class="level3">
+<h3 class="anchored" data-anchor-id="subsection-b-solution-to-the-difference-equation">Subsection B: Solution to the Difference Equation</h3>
+<section id="case-1-p-q-0.5" class="level4">
+<h4 class="anchored" data-anchor-id="case-1-p-q-0.5">Case 1: <span class="math inline">\(p = q = 0.5\)</span></h4>
+<p>The recurrence simplifies to</p>
+<p><span class="math display">\[
+P_i = \frac{1}{2} P_{i+1} + \frac{1}{2} P_{i-1}.
+\]</span></p>
+<p>The general solution is linear:</p>
+<p><span class="math display">\[
+P_i = A + Bi.
+\]</span></p>
+<p>Applying boundary conditions:</p>
+<ul>
+<li><span class="math inline">\(P_0 = 1 \Rightarrow A = 1\)</span><br>
+</li>
+<li><span class="math inline">\(P_N = 0 \Rightarrow 1 + BN = 0 \Rightarrow B = -\frac{1}{N}\)</span></li>
+</ul>
+<p>Thus,</p>
+<p><span class="math display">\[
+P_i = 1 - \frac{i}{N}.
+\]</span></p>
+<hr>
+</section>
+<section id="case-2-p-neq-q" class="level4">
+<h4 class="anchored" data-anchor-id="case-2-p-neq-q">Case 2: <span class="math inline">\(p \neq q\)</span></h4>
+<p>The recurrence becomes</p>
+<p><span class="math display">\[
+pP_{i+1} - P_i + qP_{i-1} = 0.
+\]</span></p>
+<p>The general solution has the form</p>
+<p><span class="math display">\[
+P_i = A + B \left(\frac{q}{p}\right)^i.
+\]</span></p>
+<p>Applying boundary conditions:</p>
+<ul>
+<li><span class="math inline">\(P_0 = 1 \Rightarrow A + B = 1\)</span><br>
+</li>
+<li><span class="math inline">\(P_N = 0 \Rightarrow A + B \left(\frac{q}{p}\right)^N = 0\)</span></li>
+</ul>
+<p>Solving yields</p>
+<p><span class="math display">\[
+P_i = \frac{\left(\frac{q}{p}\right)^i - \left(\frac{q}{p}\right)^N}{1 - \left(\frac{q}{p}\right)^N}.
+\]</span></p>
+<hr>
+</section>
+</section>
+<section id="subsection-c-interpretation-and-limiting-behavior" class="level3">
+<h3 class="anchored" data-anchor-id="subsection-c-interpretation-and-limiting-behavior">Subsection C: Interpretation and Limiting Behavior</h3>
+<p>The formula shows that:</p>
+<ul>
+<li>If <span class="math inline">\(p &gt; q\)</span>, then <span class="math inline">\(\frac{q}{p} &lt; 1\)</span>, and ruin probability decreases as <span class="math inline">\(i\)</span> increases<br>
+</li>
+<li>If <span class="math inline">\(p \leq q\)</span>, ruin becomes highly likely</li>
+</ul>
+<p>In the limit as <span class="math inline">\(N \to \infty\)</span>:</p>
+<ul>
+<li>If <span class="math inline">\(p \leq 0.5\)</span>, ruin occurs with probability 1<br>
+</li>
+<li>If <span class="math inline">\(p &gt; 0.5\)</span>, ruin probability becomes</li>
+</ul>
+<p><span class="math display">\[
+P_i = \left(\frac{q}{p}\right)^i
+\]</span></p>
+<p>This demonstrates that even with a positive edge, ruin remains possible.</p>
+<hr>
+</section>
+</section>
+<section id="poker-connection" class="level2">
+<h2 class="anchored" data-anchor-id="poker-connection">Poker Connection</h2>
+<p>In poker, the random walk model represents the evolution of a player’s bankroll over repeated sessions or hands.</p>
+<ul>
+<li>Each increment <span class="math inline">\(X_i\)</span> corresponds to the outcome of a session<br>
+</li>
+<li>The probability <span class="math inline">\(p\)</span> reflects the player’s skill advantage<br>
+</li>
+<li>The unit size represents the fraction of bankroll risked per session</li>
+</ul>
+<p>The model captures key features of poker:</p>
+<ul>
+<li>Variance due to uncertain outcomes<br>
+</li>
+<li>Long-term accumulation of gains or losses<br>
+</li>
+<li>The possibility of extended losing streaks</li>
+</ul>
+<p>However, the model also simplifies reality:</p>
+<ul>
+<li>It assumes independent outcomes, ignoring strategic adjustments<br>
+</li>
+<li>It treats all wins and losses as equal in size<br>
+</li>
+<li>It does not account for changing opponents or game conditions</li>
+</ul>
+<p>Despite these simplifications, the model reveals an essential truth:</p>
+<blockquote class="blockquote">
+<p>A player’s risk of ruin depends not only on their skill, but also on how much of their bankroll they risk at each step.</p>
+</blockquote>
+<hr>
+</section>
+</section>
+<section id="beyond-poker" class="level1">
+<h1>Beyond Poker</h1>
+<p>The mathematics of ruin appears in many fields beyond poker.</p>
+<p>In finance, investors face the risk of losing all capital due to market fluctuations, even when investments have positive expected returns. Excessive leverage increases the probability of financial ruin.</p>
+<p>In insurance, companies must maintain sufficient reserves to cover claims. If reserves are too small relative to risk exposure, the company may become insolvent.</p>
+<p>In operations research and economics, similar models are used to study sustainability, risk management, and long-term growth.</p>
+<p>Across these contexts, the same lesson emerges:</p>
+<blockquote class="blockquote">
+<p>Positive expected value alone does not guarantee survival—risk must be managed carefully.</p>
+</blockquote>
+<hr>
+</section>
+<section id="homework-problems" class="level1">
+<h1>Homework Problems</h1>
+<ol type="1">
+<li><p><strong>Conceptual problem.</strong> Explain why a player with <span class="math inline">\(p = 0.55\)</span> can still go broke with positive probability.</p></li>
+<li><p><strong>Computational problem.</strong> A player starts with <span class="math inline">\(i = 10\)</span> units and aims to reach <span class="math inline">\(N = 20\)</span>. If <span class="math inline">\(p = 0.5\)</span>, compute the probability of ruin.</p></li>
+<li><p><strong>Proof or derivation problem.</strong> Verify that <span class="math inline">\(P_i = A + Bi\)</span> satisfies the recurrence relation when <span class="math inline">\(p = 0.5\)</span>.</p></li>
+<li><p><strong>Modeling or interpretation problem.</strong> Two players have the same <span class="math inline">\(p = 0.55\)</span> but different bet sizes. Explain how bet size affects ruin probability.</p></li>
+<li><p><strong>Optional challenge problem.</strong> Show that as <span class="math inline">\(N \to \infty\)</span>, the ruin probability approaches <span class="math inline">\(\left(\frac{q}{p}\right)^i\)</span> when <span class="math inline">\(p &gt; 0.5\)</span>.</p></li>
+</ol>
+<hr>
+</section>
+<section id="revision-checklist" class="level1">
+<h1>Revision Checklist</h1>
+<ul class="task-list">
+<li><label><input type="checkbox">The chapter has a clear title and central question.</label></li>
+<li><label><input type="checkbox">The motivating example genuinely motivates the mathematics.</label></li>
+<li><label><input type="checkbox">Definitions appear before use.</label></li>
+<li><label><input type="checkbox">Notation is stable and consistent.</label></li>
+<li><label><input type="checkbox">The chapter develops one main mathematical theme.</label></li>
+<li><label><input type="checkbox">Poker is treated as a mathematical model, not as strategy advice.</label></li>
+<li><label><input type="checkbox">The beyond-poker section broadens the chapter without changing its core mathematics.</label></li>
+<li><label><input type="checkbox">The homework problems are varied and aligned with the chapter.</label></li>
+<li><label><input type="checkbox">All AI-generated material has been checked and revised by the group.</label></li>
+</ul>
+<hr>
+</section>
+<section id="submission-notes" class="level1">
+<h1>Submission Notes</h1>
+<p>Submit the completed <code>.qmd</code> file along with any supporting figures, code, or data files. If AI tools were used, include a short description of how they contributed to drafting or revision.</p>
+<p>The goal is to use AI as a tool for clarity and exploration while maintaining full responsibility for the mathematical content.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,272 @@
+---
+title: "Bankroll Management and Gambler's Ruin"
+chapter-id: "chBNKRL"
+part: "Part III: Probability, Randomness, and Statistical Structure"
+format:
+  html: default
+  pdf: default
+---
+
+## Suggested AI Collaboration Log
+
+Keep a brief record of how you used AI. This does not need to be long, but it should be honest and specific.
+
+| Task | How AI Was Used | What Was Revised or Verified |
+|---|---|---|
+| Motivating example | Asked AI to generate and refine a concrete poker scenario illustrating risk of ruin | Adjusted numbers and wording to better match course concepts and ensure clarity |
+| Mathematical framework | Used AI to help structure definitions and organize the random walk and ruin probability setup | Verified all notation, ensured definitions appeared before use, and checked consistency with class material |
+| Theorem and derivation | Asked AI to outline the gambler’s ruin formula and solution approach | Worked through the derivation ourselves and confirmed correctness of formulas |
+| Exposition and clarity | Used AI to improve flow and readability of explanations | Rewrote sections to match our writing style and simplified overly complex phrasing |
+| Homework problems | Asked AI to suggest a range of problems (conceptual, computational, proof-based) | Selected, modified, and checked that each problem aligns with chapter content and is solvable |
+
+---
+
+# Motivating Example
+
+Consider a poker player who regularly plays in a `$1/$2` cash game with a bankroll of `$1000`. To structure their play, they think of each session as a single bet: at the end of a session, they either win `$100` or lose `$100`. Based on past experience, the player estimates that they win a session with probability $0.55$ and lose with probability $0.45$.
+
+From a purely average perspective, this seems favorable. The expected profit per session is
+
+$$
+E[X] = (0.55)(100) + (0.45)(-100) = 10,
+$$
+
+so the player earns an average of $10 per session. This suggests that, over time, their bankroll should grow.
+
+However, this reasoning ignores the role of randomness. Even though the player is more likely to win than lose, they still lose 45% of the time. Over many sessions, sequences of consecutive losses are unavoidable. For instance, losing ten sessions in a row would completely eliminate the player’s `$1000` bankroll.
+
+This creates a tension between two facts:
+
+- The player has a **positive expected return**, suggesting long-term profit  
+- The player faces **large fluctuations**, which may lead to ruin  
+
+Intuition alone might suggest that a winning player will almost surely succeed in the long run. But this intuition is misleading when variability is large relative to the bankroll.
+
+This leads to the central question of the chapter:
+
+> **What is the probability that a player with a positive edge eventually goes broke?**
+
+Answering this question requires a mathematical framework that accounts for both expected value and randomness. Developing that framework is the goal of this chapter.
+
+---
+
+# Mathematical Framework and Poker Theory
+
+## Definitions and Setup
+
+We model the player’s bankroll as a discrete-time stochastic process.
+
+### Definition 1
+
+**Definition.** A *random walk* is a sequence $\{B_n\}_{n \geq 0}$ defined by
+
+$$
+B_n = B_0 + \sum_{i=1}^n X_i,
+$$
+
+where $B_0$ is the initial value and the $X_i$ are independent random variables representing increments.
+
+---
+
+### Definition 2
+
+**Definition.** In the *simple random walk model*, each increment satisfies
+
+$$
+X_i =
+\begin{cases}
++1 & \text{with probability } p, \\
+-1 & \text{with probability } q = 1 - p.
+\end{cases}
+$$
+
+---
+
+### Definition 3
+
+**Definition.** The *ruin time* is the stopping time
+
+$$
+\tau = \min \{ n \geq 0 : B_n = 0 \},
+$$
+
+and the *probability of ruin* is
+
+$$
+P_i = \mathbb{P}(\tau < \infty \mid B_0 = i).
+$$
+
+---
+
+## Main Mathematical Development
+
+### Subsection A: Finite Bankroll Model
+
+To make the problem tractable, we introduce an upper boundary $N$, representing a target bankroll. The process stops when the bankroll reaches either `$0` or $N$.
+
+Let $P_i$ denote the probability of ruin starting from $i$. Then:
+
+- $P_0 = 1$ (ruin is certain if starting at 0)  
+- $P_N = 0$ (ruin is impossible if the target is reached)  
+
+For $1 \leq i \leq N-1$, conditioning on the first step gives:
+
+$$
+P_i = p P_{i+1} + q P_{i-1}.
+$$
+
+This is a second-order difference equation governing ruin probabilities.
+
+---
+
+### Subsection B: Solution to the Difference Equation
+
+#### Case 1: $p = q = 0.5$
+
+The recurrence simplifies to
+
+$$
+P_i = \frac{1}{2} P_{i+1} + \frac{1}{2} P_{i-1}.
+$$
+
+The general solution is linear:
+
+$$
+P_i = A + Bi.
+$$
+
+Applying boundary conditions:
+
+- $P_0 = 1 \Rightarrow A = 1$  
+- $P_N = 0 \Rightarrow 1 + BN = 0 \Rightarrow B = -\frac{1}{N}$  
+
+Thus,
+
+$$
+P_i = 1 - \frac{i}{N}.
+$$
+
+---
+
+#### Case 2: $p \neq q$
+
+The recurrence becomes
+
+$$
+pP_{i+1} - P_i + qP_{i-1} = 0.
+$$
+
+The general solution has the form
+
+$$
+P_i = A + B \left(\frac{q}{p}\right)^i.
+$$
+
+Applying boundary conditions:
+
+- $P_0 = 1 \Rightarrow A + B = 1$  
+- $P_N = 0 \Rightarrow A + B \left(\frac{q}{p}\right)^N = 0$  
+
+Solving yields
+
+$$
+P_i = \frac{\left(\frac{q}{p}\right)^i - \left(\frac{q}{p}\right)^N}{1 - \left(\frac{q}{p}\right)^N}.
+$$
+
+---
+
+### Subsection C: Interpretation and Limiting Behavior
+
+The formula shows that:
+
+- If $p > q$, then $\frac{q}{p} < 1$, and ruin probability decreases as $i$ increases  
+- If $p \leq q$, ruin becomes highly likely  
+
+In the limit as $N \to \infty$:
+
+- If $p \leq 0.5$, ruin occurs with probability 1  
+- If $p > 0.5$, ruin probability becomes
+
+$$
+P_i = \left(\frac{q}{p}\right)^i
+$$
+
+This demonstrates that even with a positive edge, ruin remains possible.
+
+---
+
+## Poker Connection
+
+In poker, the random walk model represents the evolution of a player's bankroll over repeated sessions or hands.
+
+- Each increment $X_i$ corresponds to the outcome of a session  
+- The probability $p$ reflects the player's skill advantage  
+- The unit size represents the fraction of bankroll risked per session  
+
+The model captures key features of poker:
+
+- Variance due to uncertain outcomes  
+- Long-term accumulation of gains or losses  
+- The possibility of extended losing streaks  
+
+However, the model also simplifies reality:
+
+- It assumes independent outcomes, ignoring strategic adjustments  
+- It treats all wins and losses as equal in size  
+- It does not account for changing opponents or game conditions  
+
+Despite these simplifications, the model reveals an essential truth:
+
+> A player’s risk of ruin depends not only on their skill, but also on how much of their bankroll they risk at each step.
+
+---
+
+# Beyond Poker
+
+The mathematics of ruin appears in many fields beyond poker.
+
+In finance, investors face the risk of losing all capital due to market fluctuations, even when investments have positive expected returns. Excessive leverage increases the probability of financial ruin.
+
+In insurance, companies must maintain sufficient reserves to cover claims. If reserves are too small relative to risk exposure, the company may become insolvent.
+
+In operations research and economics, similar models are used to study sustainability, risk management, and long-term growth.
+
+Across these contexts, the same lesson emerges:
+
+> Positive expected value alone does not guarantee survival—risk must be managed carefully.
+
+---
+
+# Homework Problems
+
+1. **Conceptual problem.** Explain why a player with $p = 0.55$ can still go broke with positive probability.
+
+2. **Computational problem.** A player starts with $i = 10$ units and aims to reach $N = 20$. If $p = 0.5$, compute the probability of ruin.
+
+3. **Proof or derivation problem.** Verify that $P_i = A + Bi$ satisfies the recurrence relation when $p = 0.5$.
+
+4. **Modeling or interpretation problem.** Two players have the same $p = 0.55$ but different bet sizes. Explain how bet size affects ruin probability.
+
+5. **Optional challenge problem.** Show that as $N \to \infty$, the ruin probability approaches $\left(\frac{q}{p}\right)^i$ when $p > 0.5$.
+
+---
+
+# Revision Checklist
+
+- [ ] The chapter has a clear title and central question.
+- [ ] The motivating example genuinely motivates the mathematics.
+- [ ] Definitions appear before use.
+- [ ] Notation is stable and consistent.
+- [ ] The chapter develops one main mathematical theme.
+- [ ] Poker is treated as a mathematical model, not as strategy advice.
+- [ ] The beyond-poker section broadens the chapter without changing its core mathematics.
+- [ ] The homework problems are varied and aligned with the chapter.
+- [ ] All AI-generated material has been checked and revised by the group.
+
+---
+
+# Submission Notes
+
+Submit the completed `.qmd` file along with any supporting figures, code, or data files. If AI tools were used, include a short description of how they contributed to drafting or revision.
+
+The goal is to use AI as a tool for clarity and exploration while maintaining full responsibility for the mathematical content.
